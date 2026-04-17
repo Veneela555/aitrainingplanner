@@ -32,9 +32,11 @@ You **MUST** add the following environment variable in your Vercel Project Setti
    npm run dev
    ```
 
-   To test the backend endpoint locally, use Vercel's local emulator instead:
+   Note: `npm run dev` only starts the Vite frontend. The `/api/generate` backend function is not available in plain Vite mode, so fetch requests will 404.
+
+   To run the full backend + frontend locally, use:
    ```bash
-   npx vercel dev
+   npm run dev:vercel
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -43,5 +45,5 @@ You **MUST** add the following environment variable in your Vercel Project Setti
 
 - **AI**: Google Gemini API (@google/genai)
 - **Frontend**: React, Motion, Lucide Icons, Tailwind CSS
-- **Backend**: Node.js, Express
+- **Backend**: Vercel Serverless Function (`api/generate.ts`)
 - **Deploy**: Vercel ready

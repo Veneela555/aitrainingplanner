@@ -122,7 +122,11 @@ export default function App() {
 
       const result = await response.json();
       if (!response.ok) {
-        throw new Error(result?.error || result?.message || "Server request failed.");
+        throw new Error(
+          response.status === 404
+            ? "Backend endpoint /api/generate not found. Run `npm run dev:vercel` locally or deploy with Vercel."
+            : result?.error || result?.message || "Server request failed."
+        );
       }
 
       setPlan(result.plan);
